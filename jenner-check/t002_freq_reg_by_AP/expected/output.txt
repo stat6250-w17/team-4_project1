@@ -1,0 +1,69 @@
+                    Research Question: Are male clients more likely to default than female clients?
+                   Rationale: This would help to know if gender plays any role in payment defaulting
+
+                                                   The FREQ Procedure
+
+Table of default_payment_next_month by sex
+
+Col Pct
+
+default_payment_next_month |      Male |    Female |      Total
+---------------------------+-----------+-----------+-----------
+Good Standing              |     75.00 |     70.00 |      71.43
+---------------------------+-----------+-----------+-----------
+Default                    |     25.00 |     30.00 |      28.57
+---------------------------+-----------+-----------+-----------
+Total                      |         8 |        20 |         28
+
+
+Based on the above output, it cannot be concluded if gender plays a role or not.
+It can be seen that about 20% of male and 24% of female clients default.Its not clear if this is significant to conclude default status based on gender.
+                   Research Question: Are people who are single more likely to default than couples?
+               Rationale: This would help to know if marital status plays any role in payment defaulting.
+
+                                                   The FREQ Procedure
+
+Table of default_payment_next_month by marriage
+
+Col Pct
+
+default_payment_next_month |   Married |    Single |    Others |      Total
+---------------------------+-----------+-----------+-----------+-----------
+Good Standing              |     66.67 |     70.59 |    100.00 |      70.37
+---------------------------+-----------+-----------+-----------+-----------
+Default                    |     33.33 |     29.41 |      0.00 |      29.63
+---------------------------+-----------+-----------+-----------+-----------
+Total                      |         9 |        17 |         1 |         27
+
+
+Based on the above output, it can be said that married clients default more than clients who are single.
+It can be seen that about 24% of married clients default, while its about 20% for single people.
+         Research Question: Which variable (sex, education, marital status) will help predict default payment?
+Rationale: This would help the company determine whether the customer is high risk or low risk while approving the credit card or limit.
+
+                                                   The REG Procedure                                                    
+                                                     Model: MODEL1                                                      
+                                     Dependent Variable: default_payment_next_month                                     
+
+Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+---------------  --------  --------------  -----------  --------  --------
+Model                   3         0.01737      0.00579      0.02    0.9947
+Error                  24         5.69692      0.23737                    
+Corrected Total        27         5.71429                                 
+
+Root MSE           0.48721    R-Square            0.0030
+Dependent Mean       0.28571    Adj R-Sq           -0.1216
+Coeff Var        170.52281
+
+                       Parameter Estimates                       
+
+Variable         DF  Estimate  Standard Error   t Value  Pr > |t|
+---------  --------  --------  --------------  --------  --------
+Intercept         1   0.21602         0.46305      0.47    0.6451
+sex               1   0.04066         0.22149      0.18    0.8559
+marriage          1  -0.01191         0.15359     -0.08    0.9388
+education         1   0.00945         0.10020      0.09    0.9257
+
+
+Based on the output, this model explains less than 3% about the default payment
+Since the model does not explain the behavior of the client defaulting based on these parameters, future analysis can include age category and also excluding unknown and missing data

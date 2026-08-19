@@ -1,0 +1,63 @@
+NOTE: Option OBS changed to 100.
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT education_level defined (5 ranges).
+NOTE: FORMAT default_payment_next_month_bins defined (2 ranges).
+NOTE: FORMAT gender_bins defined (2 ranges).
+NOTE: FORMAT marital_status_bins defined (3 ranges).
+NOTE: FORMAT age_bins defined (6 ranges).
+NOTE: DATA UCI_Credit_Card_raw
+
+NOTE: Processing inline DATALINES (28 lines)
+
+NOTE: Read 28 rows from DATALINES.
+NOTE: Wrote UCI_Credit_Card_raw (28 rows, 25 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=UCI_Credit_Card_raw
+
+NOTE: Read 28 rows from UCI_Credit_Card_raw.
+NOTE: Wrote _null_ (28 rows, 25 columns).
+NOTE: PROC SORT statement used.
+NOTE: DATA UCI_Credit_Card_analytic_file
+
+
+NOTE: Read 28 rows from UCI_Credit_Card_raw.
+NOTE: Wrote UCI_Credit_Card_analytic_file (28 rows, 13 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA UCI_CC_analytic_file_meanbill
+
+
+NOTE: Read 28 rows from UCI_Credit_Card_analytic_file.
+NOTE: Wrote UCI_CC_analytic_file_meanbill (28 rows, 14 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: Option TITLE changed to Research Question: Are male clients more likely to default than female clients?.
+NOTE: Option TITLE2 changed to Rationale: This would help to know if gender plays any role in payment defaulting.
+NOTE: Option FOOTNOTE1 changed to Based on the above output, it cannot be concluded if gender plays a role or not..
+NOTE: Option FOOTNOTE2 changed to It can be seen that about 20% of male and 24% of female clients default.Its not clear if this is significant to conclude default status based on gender..
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: Option TITLE changed to Research Question: Are people who are single more likely to default than couples?.
+NOTE: Option TITLE2 changed to Rationale: This would help to know if marital status plays any role in payment defaulting..
+NOTE: Option FOOTNOTE1 changed to Based on the above output, it can be said that married clients default more than clients who are single..
+NOTE: Option FOOTNOTE2 changed to It can be seen that about 24% of married clients default, while its about 20% for single people..
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: Option TITLE changed to Research Question: Which variable (sex, education, marital status) will help predict default payment?.
+NOTE: Option TITLE2 changed to Rationale: This would help the company determine whether the customer is high risk or low risk while approving the credit card or limit..
+NOTE: Option FOOTNOTE1 changed to Based on the output, this model explains less than 3% about the default payment.
+NOTE: Option FOOTNOTE2 changed to Since the model does not explain the behavior of the client defaulting based on these parameters, future analysis can include age category and also excluding unknown and missing data.
+NOTE: PROC REG data=UCI_Credit_Card_analytic_file
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: ODS plot written: reg_residuals_vs_predicted.spec.json
+NOTE: ODS plot written: reg_residual_histogram_panel.spec.json
+NOTE: ODS plot written: reg_residuals_vs_obs_order.spec.json
+NOTE: ODS plot written: reg_qq_plot.spec.json
+NOTE: ODS plot written: reg_cooksd.spec.json
+NOTE: PROC REG ODS Graphics generated.

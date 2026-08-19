@@ -1,0 +1,51 @@
+                             Research Question: What percentage of clients are defaulting?
+         Rationale: This would help to know how serious the credit card default is for the credit card company.
+
+                                                   The FREQ Procedure
+
+default_payment_next_month    Frequency    Percent
+---------------------------------------------------
+Good Standing                        20     71.43
+Default                               8     28.57
+
+Based on the above output, 22.12% clients are defaulting, which is very high, the company is at high risk for losing revenue due to clients defaulting.
+Further analysis to look for who are defaulting so that the company is able to take action to reduce loss due to clients defaulting.
+                       Research Question: Which age groups of people are more likely to default?
+Rationale: This would help to know that if age is related to default and that what age range of clients are more likely to default.
+
+                                                   The FREQ Procedure
+
+Table of default_payment_next_month by age
+
+Col Pct
+
+default_payment_next_month |       <25 |     25-35 |     35-45 |     45-55 |     55-65 |      >=65 |      Total
+---------------------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------
+Good Standing              |     60.00 |     72.73 |     66.67 |     75.00 |    100.00 |    100.00 |      71.43
+---------------------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------
+Default                    |     40.00 |     27.27 |     33.33 |     25.00 |      0.00 |      0.00 |      28.57
+---------------------------+-----------+-----------+-----------+-----------+-----------+-----------+-----------
+Total                      |         5 |        11 |         6 |         4 |         1 |         1 |         28
+
+
+Based on the above output, clients younger than 25 or older than 55 are most likely to default (26.6% clients default), and clients who are 25-35 years old are least likely to default (19.83% clients default).
+The output makes sense. Clients younger than 25 are mainly college students, and clients older than 55 are mainly retirees. They have low incomes but relatively high expenses. Clients who are 25-35 are careful with their credit because they need good credit to loan for houses and cars.
+Further analysis to build models with multiple factors including age to predict who are going to default in next month is needed, so that the company has a full clear picture of who are defaulting and is able to take action to reduce loss due to clients defaulting.
+ Research Question: How does the distribution of credit limit for default clients compare to that for standard clients?
+Rationale: This would help to know if credit limit is related to default. Based on the above output, the distribution of credit limit for default clients is pretty much different form that for standard clients.
+
+                                                  The MEANS Procedure
+
+                                                   Analysis Variable : limit_bal
+
+                                N
+default_payment_next_month    Obs            Minimum      Lower Quartile              Median      Upper Quartile             Maximum
+------------------------------------------------------------------------------------------------------------------------------------
+Good Standing                  20      20000.0000000       70000.0000000      135000.0000000      255000.0000000      630000.0000000
+Default                         8      20000.0000000       45000.0000000       95000.0000000      135000.0000000      450000.0000000
+------------------------------------------------------------------------------------------------------------------------------------
+
+
+Credit limit for default clients(with median 100000) is much lower than that for standard clients(with median 150000).
+This output is not surprising. Credit limit is determined basically based on a client's credit history and income, so lower credit limit implies worse credit and lower income, then these clients are more likely to default.
+Further analysis to build models with multiple factors including credit limit to predict who are going to default in next month is needed, so that the company has a full clear picture of who are defaulting and is able to take action to reduce loss due to clients defaulting.

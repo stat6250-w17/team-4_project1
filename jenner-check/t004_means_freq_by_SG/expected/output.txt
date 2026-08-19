@@ -1,0 +1,103 @@
+Research Question: What is the average bill amount for the most recent month for customers who have defaulted on payment, for each education level?
+ Rationale: This gives an idea about the most recent bill amounts fordefaulters and see if education may play any role.
+
+                                                  The MEANS Procedure
+
+                                             Analysis Variable : bill_amt6
+
+                                     N
+        education                  Obs              N           Mean        Std Dev        Minimum        Maximum
+        ---------------------------------------------------------------------------------------------------------
+        Graduate School              2              2   9552.0000000  13508.5679478      0.0000000  19104.0000000
+        University                   5              5  17296.6000000  22322.3178635      0.0000000  46012.0000000
+        Unknown                      1              1      0.0000000              .      0.0000000      0.0000000
+        ---------------------------------------------------------------------------------------------------------
+
+
+By finding the average of the most recent bill statement across different education distributions and subsetting for defaulters, we can see ifstatement amounts differ among education levels
+Besides those in the "Other" and "Unknown" levels, University graduates had the highest statement bill amounts
+                Research Question: Which education group comprises the most of those who aredefaulting?
+             Rationale: This can help identify which education level to watch out for when lending credit.
+
+                                                   The FREQ Procedure
+
+                                             Cumulative    Cumulative
+education          Frequency    Percent     Frequency      Percent
+------------------------------------------------------------------------
+Graduate School            2     25.00            2        25.00
+University                 5     62.50            7        87.50
+Unknown                    1     12.50            8       100.00
+
+PROC FREQ is taken with a subet of the dataset that has defaulted(default_payment_next_month = 1) and education is taken as the variable ofinterest. We can surmise that the education with the highest percentage takesup the percentage of defaulters
+The education level that contains the most number of defaulters areUniversity graduates, rather than those who have achieved post graduate education or a high school education
+Research Question: What is the average bill statement across allavailable months months between defaulters and non-defaulters, forlevels of education, sex, and marital status?
+Rationale: This would give us an idea of to see if between defaultersand non-defaulter of each level of said categorical variables have different spending habits
+                       Average bill statement amounts for defaulters of each level of  education
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : meanbill
+
+                                                                 N
+        default_payment_next_month  education                  Obs              N           Mean        Std Dev          Minimum        Maximum
+        ---------------------------------------------------------------------------------------------------------------------------------------
+        Good Standing               Graduate School              7              7   1436.0000000  52840.1731451  -105979.0000000  57687.0000000
+        Good Standing               University                   6              6  15545.8333333  20387.6340502   -10514.0000000  52080.0000000
+        Good Standing               High School                  6              6  14268.0000000  17986.6487929   -13912.0000000  37428.0000000
+        Good Standing               Other                        1              1   -707.0000000              .     -707.0000000   -707.0000000
+        Default                     Graduate School              2              2    892.0000000   6533.6666582    -3728.0000000   5512.0000000
+        Default                     University                   5              5   5463.4000000  13475.2662423    -4925.0000000  28908.0000000
+        Default                     Unknown                      1              1   4463.0000000              .     4463.0000000   4463.0000000
+        ---------------------------------------------------------------------------------------------------------------------------------------
+
+
+Considering only values with valid data and N > 100:
+Unusually, between all levels of education, marriage, and sex,those in good standing had a mean bill statement amount higher than thosewho have defaulted
+Those with a graduate school education had a bill statement amountthat was much less than those with only a university or high school education
+Between male and female for both defaulters and non-defaulters, males had a higher mean bill statement amount
+Research Question: What is the average bill statement across allavailable months months between defaulters and non-defaulters, forlevels of education, sex, and marital status?
+Rationale: This would give us an idea of to see if between defaultersand non-defaulter of each level of said categorical variables have different spending habits
+                        Average bill statement amounts for defaulters of each level of  marriage
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : meanbill
+
+                                                          N
+        default_payment_next_month  marriage            Obs              N           Mean        Std Dev          Minimum        Maximum
+        --------------------------------------------------------------------------------------------------------------------------------
+        Good Standing               0                     1              1  26781.0000000              .    26781.0000000  26781.0000000
+        Good Standing               Married               6              6  20710.3333333  28066.5485207   -10514.0000000  57687.0000000
+        Good Standing               Single               12             12   1398.5000000  37496.2653595  -105979.0000000  44376.0000000
+        Good Standing               Others                1              1  20403.0000000              .    20403.0000000  20403.0000000
+        Default                     Married               3              3   3141.6666667   2835.7983591        0.0000000   5512.0000000
+        Default                     Single                5              5   4827.8000000  13942.2148420    -4925.0000000  28908.0000000
+        --------------------------------------------------------------------------------------------------------------------------------
+
+
+Considering only values with valid data and N > 100:
+Unusually, between all levels of education, marriage, and sex,those in good standing had a mean bill statement amount higher than thosewho have defaulted
+Those with a graduate school education had a bill statement amountthat was much less than those with only a university or high school education
+Between male and female for both defaulters and non-defaulters, males had a higher mean bill statement amount
+Research Question: What is the average bill statement across allavailable months months between defaulters and non-defaulters, forlevels of education, sex, and marital status?
+Rationale: This would give us an idea of to see if between defaultersand non-defaulter of each level of said categorical variables have different spending habits
+                         Average bill statement amounts for defaulters of each level of  gender
+
+                                                  The MEANS Procedure
+
+                                              Analysis Variable : meanbill
+
+                                                          N
+        default_payment_next_month  sex                 Obs              N           Mean        Std Dev          Minimum        Maximum
+        --------------------------------------------------------------------------------------------------------------------------------
+        Good Standing               Male                  6              6  -2161.1666667  58379.8295695  -105979.0000000  57687.0000000
+        Good Standing               Female               14             14  14371.0714286  15626.3391424    -1407.0000000  52080.0000000
+        Default                     Male                  2              2  12590.0000000  23077.1369108    -3728.0000000  28908.0000000
+        Default                     Female                6              6   1397.3333333   3962.0122497    -4925.0000000   5512.0000000
+        --------------------------------------------------------------------------------------------------------------------------------
+
+
+Considering only values with valid data and N > 100:
+Unusually, between all levels of education, marriage, and sex,those in good standing had a mean bill statement amount higher than thosewho have defaulted
+Those with a graduate school education had a bill statement amountthat was much less than those with only a university or high school education
+Between male and female for both defaulters and non-defaulters, males had a higher mean bill statement amount

@@ -1,0 +1,65 @@
+NOTE: Option OBS changed to 100.
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT education_level defined (5 ranges).
+NOTE: FORMAT default_payment_next_month_bins defined (2 ranges).
+NOTE: FORMAT gender_bins defined (2 ranges).
+NOTE: FORMAT marital_status_bins defined (3 ranges).
+NOTE: FORMAT age_bins defined (6 ranges).
+NOTE: DATA UCI_Credit_Card_raw
+
+NOTE: Processing inline DATALINES (28 lines)
+
+NOTE: Read 28 rows from DATALINES.
+NOTE: Wrote UCI_Credit_Card_raw (28 rows, 25 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=UCI_Credit_Card_raw
+
+NOTE: Read 28 rows from UCI_Credit_Card_raw.
+NOTE: Wrote _null_ (28 rows, 25 columns).
+NOTE: PROC SORT statement used.
+NOTE: DATA UCI_Credit_Card_analytic_file
+
+
+NOTE: Read 28 rows from UCI_Credit_Card_raw.
+NOTE: Wrote UCI_Credit_Card_analytic_file (28 rows, 13 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA UCI_CC_analytic_file_meanbill
+
+
+NOTE: Read 28 rows from UCI_Credit_Card_analytic_file.
+NOTE: Wrote UCI_CC_analytic_file_meanbill (28 rows, 14 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: Option TITLE changed to Research Question: What is the average bill amount for the most recent month for customers who have defaulted on payment, for each education level?.
+NOTE: Option TITLE2 changed to Rationale: This gives an idea about the most recent bill amounts fordefaulters and see if education may play any role..
+NOTE: Option FOOTNOTE1 changed to By finding the average of the most recent bill statement across different education distributions and subsetting for defaulters, we can see ifstatement amounts differ among education levels.
+NOTE: Option FOOTNOTE2 changed to Besides those in the "Other" and "Unknown" levels, University graduates had the highest statement bill amounts.
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+NOTE: Option TITLE changed to Research Question: Which education group comprises the most of those who aredefaulting?.
+NOTE: Option TITLE2 changed to Rationale: This can help identify which education level to watch out for when lending credit..
+NOTE: Option FOOTNOTE1 changed to PROC FREQ is taken with a subet of the dataset that has defaulted(default_payment_next_month = 1) and education is taken as the variable ofinterest. We can surmise that the education with the highest percentage takesup the percentage of defaulters.
+NOTE: Option FOOTNOTE2 changed to The education level that contains the most number of defaulters areUniversity graduates, rather than those who have achieved post graduate education or a high school education.
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: Option TITLE changed to Research Question: What is the average bill statement across allavailable months months between defaulters and non-defaulters, forlevels of education, sex, and marital status?.
+NOTE: Option TITLE2 changed to Rationale: This would give us an idea of to see if between defaultersand non-defaulter of each level of said categorical variables have different spending habits.
+NOTE: Option FOOTNOTE1 changed to Considering only values with valid data and N > 100:.
+NOTE: Option FOOTNOTE2 changed to Unusually, between all levels of education, marriage, and sex,those in good standing had a mean bill statement amount higher than thosewho have defaulted.
+NOTE: Option FOOTNOTE3 changed to Those with a graduate school education had a bill statement amountthat was much less than those with only a university or high school education.
+NOTE: Option FOOTNOTE4 changed to Between male and female for both defaulters and non-defaulters, males had a higher mean bill statement amount.
+NOTE: Option TITLE3 changed to Average bill statement amounts for defaulters of each level of  education.
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+NOTE: Option TITLE4 changed to Average bill statement amounts for defaulters of each level of  marriage.
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+NOTE: Option TITLE5 changed to Average bill statement amounts for defaulters of each level of  gender.
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.

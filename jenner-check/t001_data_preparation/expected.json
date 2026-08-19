@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-08-19T03:17:34.326180+00:00",
+  "_captured_run_id": "r_2ce7a27baafe4c37969113ecd8519834",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote UCI_Credit_Card_raw (28 rows, 25 columns).",
+    "NOTE: Wrote UCI_Credit_Card_analytic_file (28 rows, 13 columns).",
+    "NOTE: Wrote UCI_CC_analytic_file_meanbill (28 rows, 14 columns).",
+    "NOTE: PROC PRINT completed: 28 observations printed, 13 variables"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

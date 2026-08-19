@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_data_preparation",
+  "source_file": "STAT6250-01_w17-team-4_project1_data_preparation.sas",
+  "source_blob_sha": "6d979a7bbd506d26e276f87be653d4fd008ff8e7",
+  "source_commit": "d4adaf77664a7024a45af24501f6bdd846c6eb53",
+  "notes": "Defines the team's PROC FORMAT bins and builds the UCI_Credit_Card_analytic_file / UCI_CC_analytic_file_meanbill datasets used by all three analysis scripts. Original loaded UCI_Credit_Card.csv via PROC HTTP from a raw.githubusercontent.com URL; replaced with a 28-row inline DATALINES excerpt of the same public, de-identified UCI 'Default of Credit Card Clients' dataset (the repo's own shipped UCI_Credit_Card.csv), spanning both sexes, all education levels, all marital-status codes, and the full age_bins range. PROC FORMAT block, nodupkey dedup check, and analytic-dataset build are otherwise unchanged."
+}

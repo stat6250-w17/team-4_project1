@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_freq_means_by_LZ",
+  "source_file": "STAT6250-01_w17-team-4_project1_data_analysis_by_LZ.sas",
+  "source_blob_sha": "c5435b94c642f5f93b5cea96894283e0642ef75e",
+  "source_commit": "d4adaf77664a7024a45af24501f6bdd846c6eb53",
+  "notes": "LZ's three research questions: overall default rate (PROC FREQ), default rate by age_bins (PROC FREQ), and five-number summary of credit limit by default status (PROC MEANS). Original used the same %macro setup %include pattern as AP's script to pull in the team's data-preparation script (PROC HTTP fetch). Replaced with the same inline PROC FORMAT + DATALINES block as t001, curated to hit all six age_bins ranges; the three PROC steps, titles, and footnotes are unchanged from LZ's original."
+}
