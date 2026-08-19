@@ -1,0 +1,58 @@
+NOTE: Option OBS changed to 100.
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT education_level defined (5 ranges).
+NOTE: FORMAT default_payment_next_month_bins defined (2 ranges).
+NOTE: FORMAT gender_bins defined (2 ranges).
+NOTE: FORMAT marital_status_bins defined (3 ranges).
+NOTE: FORMAT age_bins defined (6 ranges).
+NOTE: DATA UCI_Credit_Card_raw
+
+NOTE: Processing inline DATALINES (28 lines)
+
+NOTE: Read 28 rows from DATALINES.
+NOTE: Wrote UCI_Credit_Card_raw (28 rows, 25 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=UCI_Credit_Card_raw
+
+NOTE: Read 28 rows from UCI_Credit_Card_raw.
+NOTE: Wrote _null_ (28 rows, 25 columns).
+NOTE: PROC SORT statement used.
+NOTE: DATA UCI_Credit_Card_analytic_file
+
+
+NOTE: Read 28 rows from UCI_Credit_Card_raw.
+NOTE: Wrote UCI_Credit_Card_analytic_file (28 rows, 13 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA UCI_CC_analytic_file_meanbill
+
+
+NOTE: Read 28 rows from UCI_Credit_Card_analytic_file.
+NOTE: Wrote UCI_CC_analytic_file_meanbill (28 rows, 14 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: Option TITLE changed to Research Question: What percentage of clients are defaulting?.
+NOTE: Option TITLE2 changed to Rationale: This would help to know how serious the credit card default is for the credit card company..
+NOTE: Option FOOTNOTE1 changed to Based on the above output, 22.12% clients are defaulting, which is very high, the company is at high risk for losing revenue due to clients defaulting..
+NOTE: Option FOOTNOTE2 changed to Further analysis to look for who are defaulting so that the company is able to take action to reduce loss due to clients defaulting..
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: Option TITLE changed to Research Question: Which age groups of people are more likely to default?.
+NOTE: Option TITLE2 changed to Rationale: This would help to know that if age is related to default and that what age range of clients are more likely to default..
+NOTE: Option FOOTNOTE1 changed to Based on the above output, clients younger than 25 or older than 55 are most likely to default (26.6% clients default), and clients who are 25-35 years old are least likely to default (19.83% clients default)..
+NOTE: Option FOOTNOTE2 changed to The output makes sense. Clients younger than 25 are mainly college students, and clients older than 55 are mainly retirees. They have low incomes but relatively high expenses. Clients who are 25-35 are careful with their credit because they need good credit to loan for houses and cars..
+NOTE: Option FOOTNOTE3 changed to Further analysis to build models with multiple factors including age to predict who are going to default in next month is needed, so that the company has a full clear picture of who are defaulting and is able to take action to reduce loss due to clients defaulting..
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: Option TITLE changed to Research Question: How does the distribution of credit limit for default clients compare to that for standard clients?.
+NOTE: Option TITLE2 changed to Rationale: This would help to know if credit limit is related to default. Based on the above output, the distribution of credit limit for default clients is pretty much different form that for standard clients..
+NOTE: Option FOOTNOTE2 changed to Credit limit for default clients(with median 100000) is much lower than that for standard clients(with median 150000)..
+NOTE: Option FOOTNOTE3 changed to This output is not surprising. Credit limit is determined basically based on a client's credit history and income, so lower credit limit implies worse credit and lower income, then these clients are more likely to default..
+NOTE: Option FOOTNOTE4 changed to Further analysis to build models with multiple factors including credit limit to predict who are going to default in next month is needed, so that the company has a full clear picture of who are defaulting and is able to take action to reduce loss due to clients defaulting..
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.

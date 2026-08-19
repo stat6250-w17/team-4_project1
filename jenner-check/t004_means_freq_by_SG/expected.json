@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-08-19T03:17:34.326180+00:00",
+  "_captured_run_id": "r_9ae53b7c0bfd4f33b65443aceaee1684",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote UCI_CC_analytic_file_meanbill (28 rows, 14 columns).",
+    "NOTE: PROC MEANS statement used.",
+    "NOTE: PROC FREQ statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

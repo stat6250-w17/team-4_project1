@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-08-19T03:17:34.326180+00:00",
+  "_captured_run_id": "r_bb056ef94a844e00baf6c1a91ccfab76",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Wrote UCI_Credit_Card_analytic_file (28 rows, 13 columns).",
+    "NOTE: PROC FREQ statement used.",
+    "NOTE: PROC REG data=UCI_Credit_Card_analytic_file",
+    "NOTE: PROC REG: processed 1 job(s) in batch"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

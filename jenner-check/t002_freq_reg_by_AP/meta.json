@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_freq_reg_by_AP",
+  "source_file": "STAT6250-01_w17-team-4_project1_data_analysis_by_AP.sas",
+  "source_blob_sha": "1ddccce3193f761c59bc9065f4acb48402f18fa4",
+  "source_commit": "d4adaf77664a7024a45af24501f6bdd846c6eb53",
+  "notes": "AP's three research questions: PROC FREQ of default by sex, PROC FREQ of default by marriage, and PROC REG predicting default from SEX/MARRIAGE/EDUCATION. Original used a %macro setup %include (branching on &SYSSCP.) to pull in the team's data-preparation script, which itself hit a network URL via PROC HTTP. Replaced with the same inline PROC FORMAT + DATALINES block as t001 so the bundle is self-contained; the three PROC steps, titles, and footnotes are unchanged from AP's original."
+}

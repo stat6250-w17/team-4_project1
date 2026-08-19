@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_means_freq_by_SG",
+  "source_file": "STAT6250-01_w17-team-4_project1_data_analysis_by_SG.sas",
+  "source_blob_sha": "d7ae166084d8089996267a9878e6a5c2dd9d5f71",
+  "source_commit": "d4adaf77664a7024a45af24501f6bdd846c6eb53",
+  "notes": "SG's three research questions: most-recent bill amount by education level among defaulters (PROC MEANS), education distribution among defaulters (PROC FREQ), and mean bill amount by education/marriage/gender crossed with default status (three PROC MEANS calls on the meanbill dataset). Original did a raw `X cd` + %include (Windows-only, no OS branch) of the team's data-preparation script (PROC HTTP fetch). Replaced with the same inline PROC FORMAT + DATALINES block as t001; the PROC steps, titles, and footnotes are unchanged from SG's original."
+}
